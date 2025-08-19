@@ -25,4 +25,22 @@ public class WaitUtil {
             return false;
         }
     }
+
+    public void deleteFileIfExists(String downloadDir, String fileName) {
+        if (downloadDir == null || fileName == null) {
+            Logger.getInstance().info("Download directory or filename is null, skipping file deletion");
+            return;
+        }
+
+        File file = new File(downloadDir + File.separator + fileName);
+        if (file.exists()) {
+            if (file.delete()) {
+                Logger.getInstance().info("File deleted successfully: " + file.getAbsolutePath());
+            } else {
+                Logger.getInstance().warn("Failed to delete file: " + file.getAbsolutePath());
+            }
+        } else {
+            Logger.getInstance().info("File does not exist, no need to delete: " + file.getAbsolutePath());
+        }
+    }
 }
